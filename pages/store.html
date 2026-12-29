@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cửa hàng | CiTyZenZi – 2027 LNY Edition</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body data-page="store" data-tet="on">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">CZ</span>
+        <span>CiTyZenZi</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html" data-i18n="nav_home">Trang chủ</a>
+        <a href="./store.html" class="active" data-i18n="nav_store">Cửa hàng</a>
+        <a href="./profile.html" data-auth-only style="display:none" data-i18n="nav_profile">Tài khoản</a>
+        <a href="../admin/dashboard.html" data-owner-only style="display:none" data-i18n="nav_admin">Studio</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" data-tet-toggle title="Tết 2027">🌸</button>
+        <button class="icon-btn" data-lang-toggle>EN</button>
+        <button class="icon-btn" data-theme-toggle>☀️</button>
+        <a href="./login.html" class="btn btn-primary btn-sm" data-guest-only data-i18n="nav_login">Đăng nhập</a>
+        <button class="btn btn-secondary btn-sm" data-auth-only data-logout-btn style="display:none" data-i18n="nav_logout">Thoát</button>
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn">☰</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="../index.html" data-i18n="nav_home">Trang chủ</a>
+      <a href="./store.html" class="active" data-i18n="nav_store">Cửa hàng</a>
+      <a href="./profile.html" data-auth-only style="display:none" data-i18n="nav_profile">Tài khoản</a>
+      <a href="../admin/dashboard.html" data-owner-only style="display:none" data-i18n="nav_admin">Creator Studio</a>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div id="config-notice"></div>
+
+    <div class="hero-card" style="margin-bottom:1.25rem;padding:1.6rem 1.1rem">
+      <span class="hero-eyebrow">2027 Lunar New Year Edition</span>
+      <h1 style="font-size:clamp(1.4rem,3.5vw,2.1rem);margin-bottom:0.4rem">CiTyZenZi Digital Store</h1>
+      <p style="margin-bottom:0;font-size:0.9rem" data-i18n="hero_subtitle">Khám phá những sáng tạo kỹ thuật số độc đáo từ @kzsimulator.</p>
+    </div>
+
+    <form id="store-filter-form" class="filter-shell">
+      <div style="display:flex;gap:0.45rem">
+        <input id="filter-search" class="form-control" style="flex:1;min-width:0" type="search" data-i18n-placeholder="search_placeholder" placeholder="Tìm kiếm hình ảnh, video, tệp thiết kế..." />
+        <button type="submit" class="btn btn-primary btn-sm" data-i18n="btn_search">Tìm</button>
+      </div>
+      <div class="filter-row">
+        <select id="filter-type" class="filter-select">
+          <option value="" data-i18n="filter_all_categories">Tất cả danh mục</option>
+          <option value="image">Images</option>
+          <option value="video">Videos</option>
+          <option value="file">Files</option>
+          <option value="link">Links</option>
+        </select>
+        <select id="filter-pricing" class="filter-select">
+          <option value="" data-i18n="filter_all_pricing">Tất cả giá</option>
+          <option value="free" data-i18n="filter_free">Miễn phí</option>
+          <option value="paid" data-i18n="filter_paid">Trả phí</option>
+        </select>
+        <select id="filter-sort" class="filter-select">
+          <option value="newest" data-i18n="sort_newest">Mới nhất</option>
+          <option value="popular" data-i18n="sort_popular">Tải nhiều</option>
+          <option value="price_asc">Giá tăng dần</option>
+          <option value="price_desc">Giá giảm dần</option>
+        </select>
+      </div>
+    </form>
+
+    <div class="product-grid" id="store-grid"></div>
+    <div class="pagination" id="store-pagination"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer_rights">© 2027 CiTyZenZi · @kzsimulator.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../config/supabase-config.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>

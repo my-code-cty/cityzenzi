@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập | CiTyZenZi</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body data-page="login">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand"><span class="brand-mark">CZ</span><span>CiTyZenZi</span></a>
+      <div class="nav-actions">
+        <button class="icon-btn" data-lang-toggle>EN</button>
+        <button class="icon-btn" data-theme-toggle>☀️</button>
+        <a href="../index.html" class="btn btn-secondary btn-sm" data-i18n="nav_home">Trang chủ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div id="config-notice"></div>
+    <div class="auth-wrapper">
+      <div class="card">
+        <div class="tabs">
+          <button class="tab-btn active" data-auth-tab="login" data-i18n="tab_login">Đăng nhập</button>
+          <button class="tab-btn" data-auth-tab="register" data-i18n="tab_register">Đăng ký</button>
+          <button class="tab-btn" data-auth-tab="forgot" data-i18n="tab_forgot">Quên mật khẩu</button>
+        </div>
+
+        <form id="form-login" data-auth-panel="login">
+          <div class="form-group">
+            <label data-i18n="lbl_email">Email</label>
+            <input type="email" name="email" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label data-i18n="lbl_password">Mật khẩu</label>
+            <input type="password" name="password" class="form-control" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%" data-i18n="btn_submit_login">Đăng nhập</button>
+        </form>
+
+        <form id="form-register" data-auth-panel="register" style="display:none">
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1rem" data-i18n="auth_note_user">
+            Tài khoản đăng ký mới chỉ có quyền USER (xem, nhận hoặc mua sản phẩm). Không hỗ trợ đăng ký người bán.
+          </p>
+          <div class="form-group">
+            <label data-i18n="lbl_fullname">Họ và tên</label>
+            <input type="text" name="full_name" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label data-i18n="lbl_email">Email</label>
+            <input type="email" name="email" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label data-i18n="lbl_password">Mật khẩu</label>
+            <input type="password" name="password" class="form-control" minlength="6" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%" data-i18n="btn_submit_register">Tạo tài khoản USER</button>
+        </form>
+
+        <form id="form-forgot" data-auth-panel="forgot" style="display:none">
+          <div class="form-group">
+            <label data-i18n="lbl_email">Email</label>
+            <input type="email" name="email" class="form-control" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%" data-i18n="btn_submit_forgot">Gửi liên kết đặt lại</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../config/supabase-config.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>
