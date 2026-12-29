@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CiTyZenZi – Digital Store V2.0 | kzsimulator</title>
+  <meta name="description" content="CiTyZenZi – Cửa hàng sản phẩm kỹ thuật số nguyên bản do kzsimulator sáng tạo." />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-page="home">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark">CZ</span>
+        <span>CiTyZenZi</span>
+        <span class="brand-sub">@kzsimulator</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html" class="active" data-i18n="nav_home">Trang chủ</a>
+        <a href="./pages/store.html" data-i18n="nav_store">Cửa hàng</a>
+        <a href="./pages/profile.html" data-auth-only style="display:none" data-i18n="nav_profile">Tài khoản</a>
+        <a href="./admin/dashboard.html" data-owner-only style="display:none" data-i18n="nav_admin">Quản trị</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" data-lang-toggle aria-label="Switch language">EN</button>
+        <button class="icon-btn" data-theme-toggle aria-label="Toggle theme">☀️</button>
+        <a href="./pages/login.html" class="btn btn-primary btn-sm" data-guest-only data-i18n="nav_login">Đăng nhập</a>
+        <button class="btn btn-secondary btn-sm" data-auth-only data-logout-btn style="display:none" data-i18n="nav_logout">Đăng xuất</button>
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="./index.html" class="active" data-i18n="nav_home">Trang chủ</a>
+      <a href="./pages/store.html" data-i18n="nav_store">Cửa hàng</a>
+      <a href="./pages/profile.html" data-auth-only style="display:none" data-i18n="nav_profile">Tài khoản</a>
+      <a href="./admin/dashboard.html" data-owner-only style="display:none" data-i18n="nav_admin">Quản trị</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="config-notice"></div>
+
+    <section class="hero">
+      <div class="hero-card">
+        <span class="hero-eyebrow" data-i18n="hero_eyebrow">Sáng tạo bởi kzsimulator</span>
+        <h1 data-i18n="hero_title">Không gian sản phẩm kỹ thuật số nguyên bản</h1>
+        <p data-i18n="hero_subtitle">Hình ảnh, video, tệp thiết kế và liên kết tài nguyên do chủ sở hữu tự sáng tạo — hiện đang miễn phí cho thành viên.</p>
+        <form class="search-bar" id="hero-search-form">
+          <input type="search" data-i18n-placeholder="search_placeholder" placeholder="Tìm kiếm hình ảnh, video, tệp thiết kế..." />
+          <button type="submit" class="btn btn-primary btn-sm" data-i18n="btn_search">Tìm kiếm</button>
+        </form>
+        <div class="hero-cta">
+          <a href="./pages/store.html" class="btn btn-primary" data-i18n="btn_explore">Khám phá cửa hàng</a>
+          <a href="./pages/login.html" class="btn btn-secondary" data-guest-only data-i18n="btn_login_free">Đăng ký miễn phí</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- V2.0: OWNER ORBITAL AVATAR SHOWCASE -->
+    <section class="section" style="padding-top:0.5rem">
+      <div id="home-owner-orbital"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="sec_categories">Danh mục sản phẩm</h2>
+      </div>
+      <div class="category-grid" id="category-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="sec_featured">Sản phẩm nổi bật</h2>
+        <a href="./pages/store.html" class="section-link" data-i18n="view_all">Xem tất cả →</a>
+      </div>
+      <div class="product-grid" id="featured-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="sec_latest">Sản phẩm mới nhất</h2>
+        <a href="./pages/store.html" class="section-link" data-i18n="view_all">Xem tất cả →</a>
+      </div>
+      <div class="product-grid" id="latest-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer_rights">© 2026 CiTyZenZi · Sáng tạo bởi kzsimulator. Bảo lưu mọi quyền.</span>
+      <div style="display:flex;gap:1rem">
+        <a href="./pages/store.html" data-i18n="nav_store">Cửa hàng</a>
+        <a href="./pages/login.html" data-i18n="nav_login">Đăng nhập</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config/supabase-config.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
