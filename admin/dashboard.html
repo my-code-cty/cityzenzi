@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CREATOR STUDIO | CiTyZenZi</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
+  <link rel="stylesheet" href="../style.css?v=2.2" />
+</head>
+<body data-page="admin" data-tet="on">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand"><span class="brand-mark">CZ</span><span>Studio</span></a>
+      <div class="nav-actions">
+        <button class="icon-btn" data-tet-toggle title="Tết 2027">🌸</button>
+        <button class="icon-btn" data-lang-toggle>EN</button>
+        <button class="icon-btn" data-theme-toggle>☀️</button>
+        <a href="../pages/store.html" class="btn btn-secondary btn-sm">Shop</a>
+        <button class="btn btn-secondary btn-sm" data-auth-only data-logout-btn>Thoát</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="config-notice"></div>
+    <div id="admin-main-area" class="admin-layout">
+      <aside class="admin-sidebar">
+        <button class="admin-nav-btn active" data-admin-tab="overview">Overview</button>
+        <button class="admin-nav-btn" data-admin-tab="products">Products</button>
+        <button class="admin-nav-btn" data-admin-tab="add">Add Product</button>
+        <button class="admin-nav-btn" data-admin-tab="gift">🎁 Gift Center</button>
+        <button class="admin-nav-btn" data-admin-tab="events">🎡 Events</button>
+        <button class="admin-nav-btn" data-admin-tab="messages">✉️ Messages</button>
+        <button class="admin-nav-btn" data-admin-tab="orders">Orders</button>
+        <button class="admin-nav-btn" data-admin-tab="users">Users</button>
+        <button class="admin-nav-btn" data-admin-tab="settings">Settings</button>
+      </aside>
+
+      <div>
+        <section data-admin-section="overview">
+          <div class="stat-grid">
+            <div class="stat-card"><div class="stat-label">Sản phẩm</div><div class="stat-value" id="stat-products">0</div></div>
+            <div class="stat-card"><div class="stat-label">Người dùng</div><div class="stat-value" id="stat-users">0</div></div>
+            <div class="stat-card"><div class="stat-label">Đơn hàng</div><div class="stat-value" id="stat-orders">0</div></div>
+            <div class="stat-card"><div class="stat-label">Lượt tải</div><div class="stat-value" id="stat-downloads">0</div></div>
+          </div>
+          <div class="studio-card">
+            <div class="studio-section-title">✦ CREATOR STUDIO V2.2</div>
+            <p style="color:var(--text-muted);font-size:0.9rem">Quản lý sản phẩm (Ẩn/Hiện/Xóa), tặng Credit &amp; quà miễn phí trong <strong>Gift Center</strong>, quản lý <strong>Lucky Wheel 2027</strong> và đọc tin nhắn từ khách hàng.</p>
+          </div>
+        </section>
+
+        <section data-admin-section="products" style="display:none">
+          <h2 class="section-title" style="margin-bottom:0.85rem">Products</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Title</th><th>Type</th><th>Price</th><th>Downloads</th><th>Action</th></tr></thead>
+              <tbody id="admin-products-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section data-admin-section="add" style="display:none">
+          <h2 class="section-title" style="margin-bottom:0.85rem">Add Product</h2>
+          <form id="form-add-product" class="studio-card">
+            <div class="form-grid">
+              <div class="form-group"><label>Tên sản phẩm (VI) *</label><input name="title_vi" id="studio-title-vi" class="form-control" required /></div>
+              <div class="form-group"><label>Product Title (EN)</label><input name="title_en" id="studio-title-en" class="form-control" /></div>
+              <div class="form-group"><label>Loại sản phẩm</label><select name="product_type" id="studio-type" class="form-control"><option value="image">Image</option><option value="video">Video</option><option value="file">File</option><option value="link">Link</option></select></div>
+              <div class="form-group"><label>Danh mục</label><select name="category_id" id="add-product-category" class="form-control"></select></div>
+            </div>
+            <div class="form-group"><label>Mô tả (VI) *</label><textarea name="description_vi" id="studio-desc-vi" class="form-control" rows="2" required></textarea></div>
+            <div class="form-group"><label>Description (EN)</label><textarea name="description_en" id="studio-desc-en" class="form-control" rows="2"></textarea></div>
+            <div class="form-grid">
+              <div class="form-group"><label>Ảnh đại diện / Xem trước (product-previews)</label><input id="studio-thumb-file" name="thumbnail_file" type="file" accept="image/*,video/*" class="form-control" /></div>
+              <div class="form-group"><label>Tệp gốc PRIVATE (product-assets)</label><input id="studio-asset-file" name="asset_file" type="file" class="form-control" /></div>
+            </div>
+            <div class="form-group"><label>URL liên kết (nếu loại = Link)</label><input name="external_link" type="url" class="form-control" /></div>
+            <div class="form-grid">
+              <div class="form-group"><label>Chế độ giá</label><select name="pricing_status" id="studio-pricing-status" class="form-control"><option value="free">Free</option><option value="paid">Paid</option></select></div>
+              <div class="form-group" id="studio-price-wrap" style="display:none"><label>Giá bán</label><input name="price" id="studio-price" type="number" min="0" value="0" class="form-control" /></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group"><label>Định dạng</label><input name="file_format" class="form-control" /></div>
+              <div class="form-group" style="justify-content:center">
+                <label style="display:flex;align-items:center;gap:0.5rem"><input type="checkbox" name="is_featured" /> Nổi bật</label>
+                <label style="display:flex;align-items:center;gap:0.5rem;margin-top:0.35rem"><input type="checkbox" name="is_published" checked /> Xuất bản ngay</label>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Publish Product</button>
+          </form>
+        </section>
+
+        <!-- NEW: OWNER GIFT CENTER -->
+        <section data-admin-section="gift" style="display:none">
+          <h2 class="section-title" style="margin-bottom:0.85rem">🎁 Owner Gift Center</h2>
+          <form id="form-owner-gift" class="studio-card">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Loại quà tặng</label>
+                <select name="gift_type" id="gift-type" class="form-control">
+                  <option value="credit">Virtual Credit (Tiền ảo nội bộ)</option>
+                  <option value="product">Sản phẩm miễn phí</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Đối tượng nhận</label>
+                <select name="target_mode" id="gift-target-mode" class="form-control">
+                  <option value="all">ALL USERS (Tất cả USER)</option>
+                  <option value="random">RANDOM N USERS (Ngẫu nhiên)</option>
+                  <option value="selected">SELECTED USERS (Nhập User ID)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" id="gift-credit-wrap">
+              <label>Số lượng Credit tặng mỗi người</label>
+              <input name="credit_amount" type="number" min="0" value="10000" class="form-control" />
+            </div>
+
+            <div class="form-group" id="gift-product-wrap" style="display:none">
+              <label>Chọn sản phẩm tặng</label>
+              <select name="product_id" id="gift-product-select" class="form-control"></select>
+            </div>
+
+            <div class="form-group" id="gift-random-wrap" style="display:none">
+              <label>Số lượng USER ngẫu nhiên (N)</label>
+              <input name="random_count" type="number" min="1" value="1" class="form-control" />
+            </div>
+
+            <div class="form-group" id="gift-selected-wrap" style="display:none">
+              <label>Danh sách User ID (cách nhau bằng dấu phẩy)</label>
+              <input name="selected_user_ids" class="form-control" placeholder="uuid-1, uuid-2" />
+            </div>
+
+            <div class="form-group">
+              <label>Lời nhắn gửi kèm</label>
+              <textarea name="message" class="form-control" rows="2" placeholder="Chúc bạn một ngày vui vẻ!"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gold" id="btn-send-gift">Gửi quà ngay</button>
+          </form>
+        </section>
+
+        <!-- NEW: EVENTS MANAGEMENT -->
+        <section data-admin-section="events" style="display:none">
+          <h2 class="section-title" style="margin-bottom:0.85rem">🎡 Event Management (Lucky Wheel 2027)</h2>
+          <div id="admin-events-box" class="studio-card">Đang tải...</div>
+        </section>
+
+        <!-- NEW: CONTACT MESSAGES -->
+        <section data-admin-section="messages" style="display:none">
+          <h2 class="section-title" style="margin-bottom:0.85rem">✉️ Contact Owner Messages</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Người gửi</th><th>Email</th><th>Chủ đề</th><th>Nội dung</th><th>Trạng thái</th></tr></thead>
+              <tbody id="admin-messages-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section data-admin-section="orders" style="display:none"><div class="table-wrap"><table><thead><tr><th>Code</th><th>Status</th><th>Total</th><th>Date</th></tr></thead><tbody id="admin-orders-body"></tbody></table></div></section>
+        <section data-admin-section="users" style="display:none"><div class="table-wrap"><table><thead><tr><th>Email</th><th>Name</th><th>Role</th><th>Joined</th></tr></thead><tbody id="admin-users-body"></tbody></table></div></section>
+        <section data-admin-section="settings" style="display:none">
+          <div class="studio-card">
+            <div class="studio-section-title">OWNER Orbital Avatar</div>
+            <div id="admin-owner-orbital" style="margin-bottom:1rem"></div>
+            <form id="form-owner-avatar" style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center">
+              <input name="avatar_file" type="file" accept="image/*" class="form-control" style="max-width:260px" />
+              <button type="submit" class="btn btn-primary btn-sm">Cập nhật Avatar</button>
+              <button type="button" id="btn-reset-owner-avatar" class="btn btn-secondary btn-sm">Khôi phục CZ</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../config/supabase-config.js?v=2.2"></script>
+  <script src="../script.js?v=2.2"></script>
+</body>
+</html>
