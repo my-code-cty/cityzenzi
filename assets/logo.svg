@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 40" fill="none">
+  <rect x="2" y="4" width="32" height="32" rx="9" fill="url(#czGrad)"/>
+  <path d="M11 20C11 14.9 14.9 11 20 11C22.8 11 25.3 12.2 27 14.1M11 20C11 25.1 14.9 29 20 29C22.8 29 25.3 27.8 27 25.9M17 20H27" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="44" y="26" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.03em" fill="currentColor">CiTyZenZi</text>
+  <defs>
+    <linearGradient id="czGrad" x1="2" y1="4" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+</svg>
